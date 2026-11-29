@@ -263,6 +263,10 @@ const EN = {
     "без лоры": "no LoRA",
     "проверяю…": "checking…",
     "адрес взят из Линзы": "address borrowed from Character Lens",
+    "Рисует облако из Хаба": "Drawing with the cloud from the Suite Hub",
+    "Рисует ComfyUI из Хаба": "Drawing with ComfyUI from the Suite Hub",
+    "Поля ниже остаются твоими — вернутся, если в Хабе выбрать «своё».": "The fields below stay yours — they come back when the hub is set to «own».",
+    "адрес из Хаба": "address from the Suite Hub",
     "на связи": "connected",
     "моделей": "models",
     "лор": "LoRAs",
@@ -2790,6 +2794,22 @@ function renderOver(main, p) {
    openrouter: POST /images (nano-banana, grok)
    ============================================================ */
 function imgCfg() { if (!settings.images) settings.images = { ...IMG_DEF }; return settings.images; }
+/* (Suite Hub 1.4) Хаб может дать Норе подключение для рисования: облако, заполненное там, или локальный ComfyUI.
+   Только подключение — размер, шаблоны, чекпойнт и лоры остаются здешними. «Своё» в Хабе (по умолчанию) ничего
+   не меняет. */
+function hubImg() {
+    try {
+        const h = extension_settings.tavern_rpg_engine && extension_settings.tavern_rpg_engine.images;
+        const use = h && h.use && h.use.rpg_dungeons;
+        const c = h && h.cloud, l = h && h.local;
+        if (use === 'cloud' && c && String(c.url || '').trim() && String(c.model || '').trim())
+            return { kind: 'cloud', apiUrl: String(c.url).trim().replace(/\/+$/, ''), apiKey: String(c.key || '').trim(), model: String(c.model).trim(), mode: c.mode === 'openai' || c.mode === 'openrouter' ? c.mode : 'auto' };
+        if (use === 'local' && l && String(l.url || '').trim()) return { kind: 'local', apiUrl: String(l.url).trim().replace(/\/+$/, ''), apiKey: '', model: '', mode: 'comfy' };
+    } catch (e) { /* сломанный хаб не должен мешать рисовать */ }
+    return null;
+}
+// чем рисуем: здешние настройки, а подключение — из Хаба, когда он его даёт
+function imgUse() { const h = hubImg(); return h ? Object.assign({}, imgCfg(), h, { comfy: imgCfg().comfy }) : imgCfg(); }
 function aspectFromSize(size) {
     const m = /^(\d+)\s*[x×]\s*(\d+)$/.exec(String(size || '').trim());
     if (!m) return null;
@@ -2799,7 +2819,7 @@ function aspectFromSize(size) {
     return `${w / d}:${h / d}`;
 }
 function detectImageMode() {
-    const cfg = imgCfg();
+    const cfg = imgUse();
     if (cfg.mode === 'openai' || cfg.mode === 'openrouter' || cfg.mode === 'comfy') return cfg.mode;
     const url = String(cfg.apiUrl || '').toLowerCase();
     // у ComfyUI свой порт и своё имя, ни то ни другое облаку не принадлежит
@@ -2812,7 +2832,7 @@ function detectImageMode() {
    модель», — а у ComfyUI модель выбирать не обязательно (возьмём первую), и адрес
    может быть подсмотрен у соседа. */
 function imgReady() {
-    const cfg = imgCfg();
+    const cfg = imgUse();
     if (detectImageMode() === 'comfy') return !!comfyBaseUrl();
     return !!(cfg.apiUrl && cfg.model);
 }
@@ -2870,7 +2890,7 @@ function comfyBorrowed() {
     return '';
 }
 function comfyBaseUrl() {
-    const own = String(imgCfg().apiUrl || '').trim().replace(/\/+$/, '');
+    const own = String(imgUse().apiUrl || '').trim().replace(/\/+$/, '');
     return own || comfyBorrowed();
 }
 // размер из поля «768x1024»: кратно 8, в разумных пределах — иначе ComfyUI ругается
@@ -3085,7 +3105,7 @@ async function callComfy(prompt) {
 
 async function callImageAI(prompt) {
     if (detectImageMode() === 'comfy') return callComfy(prompt);
-    const cfg = imgCfg();
+    const cfg = imgUse();
     if (!cfg.apiUrl || !cfg.model) throw new Error('no-img-cfg');
     const base = cfg.apiUrl.replace(/\/$/, '');
     const mode = detectImageMode();
@@ -4959,6 +4979,7 @@ function settingsHtml() {
                     <b>${T('🖼️ Портреты персонажей (ИИ)')}</b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
                 <div class="inline-drawer-content" style="display:none;">
             <label class="checkbox_label"><input type="checkbox" id="rdg-img-on"><span>${T('Включить генерацию портретов')}</span></label>
+            <small id="rdg-img-hubnote" style="display:none; margin: 4px 0 8px; font-size: .8rem; opacity: .85;"></small>
             <label for="rdg-img-mode">${T('Тип API')}</label>
             <select id="rdg-img-mode" class="text_pole">
                 <option value="auto">${T('Определить автоматически')}</option>
@@ -5247,6 +5268,10 @@ function setupUI() {
         if (kind === 'check') { $e.prop('checked', !!ic[key]); $e.on('change', function () { imgCfg()[key] = !!this.checked; saveSettings(true); }); }
         else { $e.val(ic[key] || ''); $e.on('input change', function () { imgCfg()[key] = this.value; saveSettings(); }); }
     };
+    const hubNote = () => { const h = hubImg(); jQuery('#rdg-img-hubnote').css('display', h ? 'block' : 'none').text(h ? (h.kind === 'local' ? T('Рисует ComfyUI из Хаба') + ` (${h.apiUrl}). ` : T('Рисует облако из Хаба') + ` (${h.model}). `) + T('Поля ниже остаются твоими — вернутся, если в Хабе выбрать «своё».') : ''); };
+    hubNote();
+    window.removeEventListener('rpg:hub-images', window.__rdgHubNote || (() => { }));
+    window.__rdgHubNote = hubNote; window.addEventListener('rpg:hub-images', hubNote);
     bindImg('#rdg-img-on', 'enabled', 'check');
     bindImg('#rdg-img-mode', 'mode');
     bindImg('#rdg-img-url', 'apiUrl');
@@ -5279,7 +5304,7 @@ function setupUI() {
         try {
             const i = await comfyInfo(true);
             fillComfyLists();
-            const from = !String(imgCfg().apiUrl || '').trim() && comfyBorrowed() ? ` · ${T('адрес взят из Линзы')}` : '';
+            const from = hubImg() ? ` · ${T('адрес из Хаба')}` : !String(imgCfg().apiUrl || '').trim() && comfyBorrowed() ? ` · ${T('адрес взят из Линзы')}` : '';
             comfyState(`✓ ${T('на связи')} · ${T('моделей')} ${i.ckpts.length} · ${T('лор')} ${i.loras.length}${from}`, 'ok');
             if (!quiet && !i.ckpts.length) toast('warning', drawErrText(comfyErr('comfy-nockpt', '')));
         } catch (e) {
