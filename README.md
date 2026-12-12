@@ -3,77 +3,65 @@
 <img width="1672" height="941" alt="de156a8d-472b-4dd7-9817-989e82a1cd87" src="https://github.com/user-attachments/assets/5c551c76-65f8-47d8-9941-99ed39374c29" />
 
 
-*A roguelike that lives inside your character's dreams.*
+*A playable character-creation workshop built around a personal roguelike dungeon crawler and gacha companion system inside SillyTavern.*
 
-Every character has their own dream: **six rabbit holes, six relics from their life, and six companions** drawn from their world.
+More than a gacha mini-game, **RPG Dungeons** turns every character chat into a living cast workshop: it forges **six themed rabbit holes, six signature relics, and six bespoke companions** fitted to your setting and creative notes — then lets you play alongside them in branching roguelike dives and turn-based combat before exporting your favorites straight into SillyTavern as full characters or lorebook entries.
 
-Descend into the unknown, choose your path, gather relics, summon companions and uncover the stories hidden beneath the surface. Each hole remembers your previous dives.
+- **🃏 Character Workshop First.** Shape cast gender, adult age range, setting, appearance, and naming notes; unlock companion story chapters and chronicles through play; and export finished characters with generated portraits directly into SillyTavern.
+- **🕳️ Playable Roguelike & Gacha Loop.** Descend into persistent dungeons tied to your active world, earn summon tickets and shards, awaken companions through pulls, and command your squad in tactical Abyss encounters.
+- **💬 Roleplay Untouched.** Everything lives in its own dedicated window alongside your story — nothing is injected into your main roleplay prompt.
 
-**Your roleplay stays untouched.** The dream exists alongside your story, never inside its main chat.
-
-![version](https://img.shields.io/badge/version-4.9.1-8a2c23) ![languages](https://img.shields.io/badge/UI-English%20·%20Русский-b8902f)
+![version](https://img.shields.io/badge/version-4.9.2-8a2c23) ![languages](https://img.shields.io/badge/UI-English%20·%20Русский-b8902f)
 
 ---
 
 ## 📦 Getting Started
 
-1. In SillyTavern, go to **Extensions → Install Extension** and paste this repository's URL.
-2. Open a chat and configure an API connection using any OpenAI-compatible endpoint.
-3. Click the **🐇 rabbit button** in the corner to enter the dream.
+1. In SillyTavern, go to **Extensions → Install Extension** and paste this repository's URL (or install via the Tavern RPG Suite hub).
+2. Open a chat and connect any OpenAI-compatible API endpoint — cloud APIs or local servers (such as KoboldCpp, llama.cpp, or LM Studio).
+3. Click the **🐇 rabbit button** in the corner to forge your world and cast.
 
-The first dive forges that character's world and companions. Each character has a separate dream, shared between their solo chat and group chats.
+The first dive builds a character-specific dream with its own dungeons, relics, and companion roster — automatically separated per character and shared smoothly across solo and group chats.
 
 ---
 
-## 🕳️ How to Play
+## 📖 Character Creation, Dossier & Direct SillyTavern Export
+
+Every companion is created as a playable character seed you can develop over time and take anywhere in SillyTavern:
+
+- **👥 Cast & Creative Direction.** Choose a mixed cast, adult men only (*Otome*), or adult women only (*Gal game*), select an adult age bracket (18–25, 18–32, or 18–45), and add custom setting, era, look, or naming notes before forging.
+- **📚 Progressive Story & Chronicle.** Opening a companion's **Dossier** generates chapters on demand as you unlock them, along with an ongoing chronicle of dives and milestones.
+- **🗂️ Multiple Export Formats.** Export any companion as a compact **W++ profile**, a **full PList / example-dialogue card**, a **ready-to-import SillyTavern PNG V2 character card** (embedding your generated portrait), or a **World Info / Lorebook entry** injected cleanly into the lorebook of your choice.
+- **🎨 On-Demand Reforging.** Regenerate looks, portraits, artifacts, or missing chapters per character whenever you want to refine a design.
+
+---
+
+## 🕳️ Personal Roguelike Dives
+
+Each expedition unfolds in **four-scene stretches** shaped by previous turns and your character's persistent world:
+
+- **🧭 Hidden Tempers.** Every rabbit hole reacts differently to caution, daring, relics, and companion intervention — learn what each dive rewards or punishes as you go deeper.
+- **💗 Nerve & Retries.** Nerve drains step by step and drops sharply on mistakes; spend Nerve to retry a critical check or push onward.
+- **🤝 Companion & Relic Synergy.** Call on teammates for specialized interventions or bring levelled relics to open sealed options. Companion ultimates can shift a dive once per run, while fallen teammates step back until you surface.
+- **🕯️ Persistent Traces & Extraction.** Each hole remembers past expeditions and leaves traces behind. Decide at checkpoints whether to extract with your haul or risk deeper floors for larger rewards.
+
+---
+
+## ✨ Gacha Summons, Relics & Abyss Battles
 
 <img width="772" height="749" alt="Screenshot_11" src="https://github.com/user-attachments/assets/336258b3-d8fa-4544-b016-272d8d852887" />
 
+Between dives, progress feeds directly back into your roster and character development:
 
-Each dive generates **four scenes at a time**, with the next stretch remembering what happened before.
-
-- **🧭 Explore carefully.** Each rabbit hole has a hidden temper that determines what it punishes. Learn its patterns as you descend.
-- **💗 Watch your Nerve.** It drains with every step and drops sharply when you fail. Run out, and your dive ends.
-- **🔄 Try again.** Spend Nerve to retry a failed turn.
-- **🤝 Choose your companions.** Pick who acts and which skill they use. Their ultimate skill works once per dive; a companion who fails is unavailable until you surface.
-- **🔮 Upgrade your relics.** Levelled relics unlock sealed paths and make dangerous choices more manageable.
-- **⬆️ Decide when to leave.** Every four steps, bank your rewards or descend further. Fall, and half your haul remains in the dark.
-- **🕯️ Follow the traces.** Each hole remembers past dives and leaves traces along the way.
-
-Careful decisions matter. The deeper you go, the greater the risk — and the potential reward.
-
----
-
-## 🧳 Between Dives
-
-<img width="661" height="715" alt="Screenshot_16" src="https://github.com/user-attachments/assets/b62951c6-f1f6-45b0-add2-0136bdaaf7d1" />
-
-Your progress continues outside the rabbit holes.
-
-- **✨ Summon** — spend tickets earned from dives to recruit companions. A 5★ companion has a 3% base rate and a guaranteed 5★ by pull 40; a 4★ is guaranteed at least every 8 pulls. Duplicates awaken companions and unlock their next story chapter.
-- **🔮 Relics** — upgrade relics with shards, up to level 6.
-- **⚔️ Abyss** — fight turn-based battles with your party using each companion's unique skills.
-- **📖 Dossier** — browse a companion's profile, skills, relic, story and chronicle. Export companions as **W++ cards**, full character cards, SillyTavern-compatible PNG cards, or lorebook entries.
-
-Companion stories are generated **when you open their dossier**, rather than all at once.
-
----
-
-## 👥 Your Companions, Your Cast
-
-Choose how companions are created in the settings:
-
-- **🎭 Cast:** *However it falls* for a mixed cast, *Otome* for adult men only, or *Gal game* for adult women only.
-- **🎂 Age:** choose 18–25, 18–32 or 18–45. All companions are adults.
-- **✍️ Your own notes:** describe the setting, era, appearance, naming style or anything else you want the AI to prioritize.
-
-These settings apply when the dream is forged. To create a new cast, clear the companions in **GM mode** and forge them again.
+- **✨ Summon** — spend tickets earned from dives to recruit companions from rarity tiers with built-in pity protection; duplicates awaken companions and unlock new story chapters.
+- **🔮 Relics** — upgrade signature relics with shards to strengthen dungeon paths and party combat bonuses.
+- **⚔️ Abyss** — lead your active party through escalating turn-based battles using basic attacks, defensive or utility skills, and charge-up ultimates.
 
 ---
 
 ## 🖼️ Character Portraits
 
-Portraits are **off by default**. Enable them under **🖼️ Character portraits**.
+Portraits are **off by default**. Enable them under **🖼️ Character portraits** to illustrate companions for their dossier, battles, and exported PNG cards.
 
 ### ☁️ Cloud Generation
 
@@ -111,12 +99,14 @@ If generation fails, the extension retries when a retry may help. The reason for
 ## ⚙️ Good to Know
 
 - **💬 Separate from roleplay.** Nothing is injected into your main chat prompt.
-- **🔑 API connection.** Leave the API key empty to reuse one from another Tavern RPG Suite extension. **Test connection** checks the endpoint through `/models` without generating anything.
-- **🌐 Language.** One setting controls the interface and AI-generated content. Enable *Let the AI write in a different language* to use separate languages.
-- **💾 Progress and storage.** Progress is saved in SillyTavern's extension settings per character. Portraits live in browser storage, keeping the settings file small.
+- **🔑 API & Local Models.** Works with both cloud endpoints and local OpenAI-compatible servers. Leave the API key empty to reuse a configured key from another Tavern RPG Suite extension. **Test connection** checks `/models` without spending tokens.
+- **🧩 Tavern RPG Suite Integration.** Exposes an optional suite bridge (`window.RPG.dungeons`) so companion extensions and suite navigation work together cleanly while keeping **RPG Dungeons** fully standalone.
+- **🌐 Languages & Translations.** Supports **English** and **Русский**, with an optional split setting to let the AI write in a separate language. Localization strings are cleanly isolated in [`locales/en.js`](locales/en.js) and [`locales/ru.js`](locales/ru.js) alongside a central [`LANGUAGES`](locales/i18n.js) registry for easy community translations.
+- **💾 Progress and storage.** Progress is saved in SillyTavern's extension settings per character. Generated portraits are stored in browser IndexedDB so SillyTavern settings stay lightweight.
 - **🎵 Sound.** Synthesized on the fly and disabled by default.
 
 ---
+
 ## ✨ Screenshots
 
 <img width="1909" height="874" alt="Screenshot_12" src="https://github.com/user-attachments/assets/93d3e191-7e63-47ca-8899-9f6d687d37fb" />
