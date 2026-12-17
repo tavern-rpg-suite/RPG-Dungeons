@@ -1,7 +1,6 @@
 # 🐇 RPG Dungeons — The Rabbit Hole
 
-<img width="1672" height="941" alt="de156a8d-472b-4dd7-9817-989e82a1cd87" src="https://github.com/user-attachments/assets/5c551c76-65f8-47d8-9941-99ed39374c29" />
-
+<img width="2720" height="1530" alt="Gemini_Generated_Image_39c7dda333295b3c" src="https://github.com/user-attachments/assets/db6dbb80-b3ac-4bde-b9d1-f8fc3d1338d9" />
 
 *A playable character-creation workshop built around a personal roguelike dungeon crawler and gacha companion system inside SillyTavern.*
 
